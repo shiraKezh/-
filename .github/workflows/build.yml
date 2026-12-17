@@ -1,0 +1,27 @@
+name: Build BrickVision
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+uses: ilammy/msvc-dev-cmd@v1
+with:
+  arch: x64
+
+name: Build
+shell: cmd
+run: |
+  cd BrickVision_ESP_Starter
+  build.bat
+
+uses: actions/upload-artifact@v4
+with:
+  name: BrickVision
+  path: BrickVision_ESP_Starter/BrickVision.exe
