@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(BrickVisionESP LANGUAGES CXX)
+add_executable(BrickVision WIN32 main.cpp)
+target_compile_features(BrickVision PRIVATE cxx_std_17)
+target_link_libraries(BrickVision PRIVATE user32 gdi32 dwmapi)
